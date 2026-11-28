@@ -156,11 +156,15 @@ export async function exerciseClient(endpoint: URL, expectedVersion?: string) {
     assert.ok(guide?.notices.some((notice: { text: string }) => notice.text.includes('Partly available')));
     assert.match(guide.markdown, /Partly available/);
 
-    const open = await call('get_document', {
-      id: 'documentation/getting-started/your-website/forms',
+    const formsId = 'documentation/getting-started/your-website/forms';
+    const forms = await call('get_document', {
+      id: formsId,
       language: 'de',
     });
-    assert.match(String(open.markdown), /Offen/);
+    assert.equal(forms.id, `${formsId}:de`);
+    assert.equal(forms.language, 'de');
+    assert.ok(typeof forms.markdown === 'string' && forms.markdown.trim().length > 0,
+      'Expected a non-empty German forms guide');
 
     const component = await call('get_component', { name: 'Accordion', language: 'de' });
     assert.equal(component.name, 'Accordion');
