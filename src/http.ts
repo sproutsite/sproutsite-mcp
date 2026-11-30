@@ -23,10 +23,15 @@ const landingFiles = [
 ] as const;
 
 export function createHttpServer(documentation: Documentation, version: string) {
+  const versionText = version.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const landing = new Map<string, { body: Buffer; type: string }>(
-    landingFiles.map(([path, file, type]) => [
-      path, { body: readFileSync(new URL(`../../public/${file}`, import.meta.url)), type },
-    ]),
+    landingFiles.map(([path, file, type]) => {
+      const fileBody = readFileSync(new URL(`../../public/${file}`, import.meta.url));
+      const body = path === '/'
+        ? Buffer.from(fileBody.toString('utf8').replace('{{version}}', () => versionText))
+        : fileBody;
+      return [path, { body, type }];
+    }),
   );
   const server = createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, async (request, response) => {
     const path = request.url?.split('?', 1)[0];

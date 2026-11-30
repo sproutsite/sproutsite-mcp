@@ -40,7 +40,8 @@ test('loads an external snapshot and verifies its provenance and notice digests'
 });
 
 test('serves all tools over Streamable HTTP and checks health, methods and origins', async (t) => {
-  const server = createHttpServer(new Documentation(snapshot), '0.1.0');
+  const version = '0.1.0';
+  const server = createHttpServer(new Documentation(snapshot), version);
   server.listen(0, '127.0.0.1');
   t.after(() => new Promise<void>((resolve, reject) => {
     server.close((error) => error ? reject(error) : resolve());
@@ -49,6 +50,13 @@ test('serves all tools over Streamable HTTP and checks health, methods and origi
   const address = server.address();
   assert.ok(address && typeof address === 'object');
   const base = `http://127.0.0.1:${address.port}`;
+  const landing = await fetch(base);
+  assert.equal(landing.status, 200);
+  assert.ok((await landing.text()).includes(`<p>Version ${version}</p>`));
+  const head = await fetch(base, { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-length'), landing.headers.get('content-length'));
+  assert.equal(await head.text(), '');
   const health = await fetch(`${base}/healthz`);
   assert.equal(health.status, 200);
   assert.deepEqual(await health.json(), {
