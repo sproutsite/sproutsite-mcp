@@ -31,9 +31,10 @@ async function exerciseRetrievalViews(client: Client) {
       assert.deepEqual(full.structuredContent, legacy);
       assert.equal(legacy.language, language);
       assert.equal(typeof legacy.markdown, 'string');
-      const sectionId = '08-dividers';
-      const original = legacy.sections.find((section) => section.id === sectionId);
-      assert.ok(original);
+      const original = legacy.sections.find((section) =>
+        section.headings[0]?.anchor && section.imports.length && section.examples.length && section.tables.length);
+      assert.ok(original, 'Expected a section with imports, examples, a table and an anchor');
+      const sectionId = original.id;
 
       const overview = await call(name, { ...args, view: 'summary' });
       assert.equal(overview.isError, undefined);
@@ -70,7 +71,6 @@ async function exerciseRetrievalViews(client: Client) {
       assert.equal(sectionResult?.sproutsiteVersion, legacy.sproutsiteVersion);
       assert.equal(sectionResult?.sections, undefined);
       assert.deepEqual(sectionResult?.section, { ...original, heading: heading.text });
-      assert.ok(original.imports.length && original.examples.length && original.tables.length);
       assert.ok(selectedText.includes(`Section: \`${sectionId}\``));
       assert.ok(selectedText.includes(url.href));
       assert.ok(selectedText.includes(` · ${language} · Sproutsite ${legacy.sproutsiteVersion}`));
@@ -94,13 +94,25 @@ async function exerciseRetrievalViews(client: Client) {
     }
 
     const args = { id: 'documentation/getting-started/your-website/hero', language };
+    const full = await call('get_document', args);
+    assert.equal(full.isError, undefined);
+    const document: FullRetrieval = JSON.parse(textContent(full));
+    assert.equal(document.language, language);
+    const original = document.sections.find(({ id }) => id === '01-guide');
+    assert.ok(original, 'Expected hero guide section 01-guide');
+    assert.ok(original.markdown.trim(), 'Expected a non-empty hero guide');
+    assert.ok(original.examples.length > 0, 'Expected examples in the hero guide');
     const overview = await call('get_document', { ...args, view: 'summary' });
     const hero = await call('get_document', { ...args, sectionId: 'hero' });
     assert.equal(hero.isError, undefined);
     assert.equal(hero.structuredContent?.url, overview.structuredContent?.url);
     const guide = await call('get_document', { ...args, sectionId: '01-guide' });
     assert.equal(guide.isError, undefined);
-    assert.match(textContent(guide), language === 'en' ? /Partly available/ : /Teilweise möglich/);
+    assert.equal(guide.structuredContent?.view, 'section');
+    assert.equal(guide.structuredContent?.language, language);
+    assert.equal(guide.structuredContent?.sproutsiteVersion, document.sproutsiteVersion);
+    assert.deepEqual(guide.structuredContent?.section, { ...original, heading: original.headings[0]?.text ?? original.id });
+    assert.ok(textContent(guide).includes(original.markdown));
   }
 }
 
@@ -147,14 +159,6 @@ export async function exerciseClient(endpoint: URL, expectedVersion?: string) {
     const translation = await call('get_document', { id: document.id, language: 'de' });
     assert.equal(translation.language, 'de');
     assert.equal(translation.url, german.results[0].url);
-
-    const hero = await call('get_document', { id: 'documentation/getting-started/your-website/hero' });
-    assert.equal(hero.language, 'en');
-    assert.ok(Array.isArray(hero.sections));
-    const guide = hero.sections.find((section) => section.id === '01-guide');
-    assert.ok(guide?.examples.length > 0);
-    assert.ok(guide?.notices.some((notice: { text: string }) => notice.text.includes('Partly available')));
-    assert.match(guide.markdown, /Partly available/);
 
     const formsId = 'documentation/getting-started/your-website/forms';
     const forms = await call('get_document', {
