@@ -84,6 +84,12 @@ The export format is defined in the Sproutsite repository: [MCP export contract]
 
 ## License
 
-Sproutsite MCP is licensed under the Apache License, Version 2.0. See [LICENSE](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE).
+Sproutsite MCP is licensed under the Apache License, Version 2.0.
 
-A mounted Sproutsite export keeps its original `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md` unchanged. The landing page bundles the Sproutsite logo, wave and fonts with their licenses under `public/licenses/`; their sources are listed in [Self-hosting and operations](https://github.com/sproutsite/sproutsite-mcp/blob/main/docs/self-hosting.md#landing-page-asset-sources).
+Copyright © 2026 Björn Hempel.
+
+See [LICENSE](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE) for the full license text.
+
+This declaration covers the server's source code. The landing page bundles the Sproutsite logo and wave under Apache-2.0 with Sproutsite's LICENSE and NOTICE, and the Nunito and EB Garamond fonts under the SIL Open Font License; their license and attribution files are in [`public/licenses/`](https://github.com/sproutsite/sproutsite-mcp/tree/main/public/licenses), and their sources are listed in [Self-hosting and operations](https://github.com/sproutsite/sproutsite-mcp/blob/main/docs/self-hosting.md#landing-page-asset-sources). A mounted Sproutsite export keeps its original `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES.md` unchanged. Runtime dependencies such as the MCP TypeScript SDK retain their own licenses.
+
+The software license does not grant general trademark rights to the Sproutsite name, domain, or logos; see Section 6 of the license.
