@@ -51,6 +51,8 @@ export function createTracker(config: TrackingConfig | undefined, request: Incom
     rec: '1',
     apiv: '1',
     send_image: '0',
+    // Every MCP client is a program, so Matomo's bot filter would drop real usage.
+    bots: '1',
     url: `https://${host}/mcp`,
   };
   const userAgent = request.headers['user-agent'];

@@ -145,6 +145,7 @@ test('reports clients, searches and retrievals to Matomo', async (t) => {
   for (const params of received) {
     assert.equal(params.get('idsite'), '4');
     assert.equal(params.get('rec'), '1');
+    assert.equal(params.get('bots'), '1');
     assert.equal(params.get('ua'), 'tracking-test-agent');
     assert.equal(params.get('cip'), '203.0.113.7');
     assert.equal(params.get('token_auth'), 'secret');

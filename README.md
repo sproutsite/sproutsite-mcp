@@ -96,7 +96,7 @@ The server reports usage to the Matomo Tracking HTTP API.
 - `get_document` and `get_component` are sent as events. The category is the tool name, the action is the requested ID or component name, and the name combines the language, the view and any failure, for example `de · summary` or `en · full · not found`.
 - Each `initialize` request is sent as a `client` event with the client's name and version.
 
-Requests include the client's `User-Agent`. Tracking runs in the background with a three-second timeout and never delays or fails an MCP response. Failures are logged to stderr. Enable IP anonymization in Matomo and disclose the tracking to your users, because search queries are free text written by the client.
+Requests include the client's `User-Agent` and set `bots=1`, because Matomo would otherwise discard MCP clients as bots. Tracking runs in the background with a three-second timeout and never delays or fails an MCP response. Failures are logged to stderr. Enable IP anonymization in Matomo and disclose the tracking to your users, because search queries are free text written by the client.
 
 ## Connect an MCP client
 
