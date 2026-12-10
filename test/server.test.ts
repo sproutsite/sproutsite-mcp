@@ -3,10 +3,15 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
+import { createServer, type Server } from 'node:http';
 import { test } from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { Documentation } from '../src/documentation.js';
 import { createHttpServer } from '../src/http.js';
 import { loadSnapshot, validateSnapshot } from '../src/snapshot.js';
+import { trackingConfigFromEnv } from '../src/tracking.js';
 import { exerciseClient } from './client-smoke.js';
 import { fixture as snapshot, fixtureSchema, writeFixture } from './snapshot-fixture.js';
 
@@ -71,4 +76,95 @@ test('serves all tools over Streamable HTTP and checks health, methods and origi
   assert.equal(forbidden.status, 403);
   await forbidden.body?.cancel();
   await exerciseClient(endpoint, snapshot.sproutsiteVersion);
+});
+
+async function listen(server: Server) {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  return `http://127.0.0.1:${address.port}`;
+}
+
+function closeServer(server: Server) {
+  return new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+}
+
+test('reads the optional Matomo settings', () => {
+  assert.equal(trackingConfigFromEnv({}), undefined);
+  assert.equal(trackingConfigFromEnv({ MATOMO_URL: ' ', MATOMO_SITE_ID: '4' }), undefined);
+  const config = trackingConfigFromEnv({ MATOMO_URL: 'https://matomo.example/', MATOMO_SITE_ID: '4', MATOMO_TOKEN: '' });
+  assert.equal(config?.endpoint.href, 'https://matomo.example/matomo.php');
+  assert.equal(config?.siteId, '4');
+  assert.equal(config?.token, undefined);
+  assert.equal(trackingConfigFromEnv({ MATOMO_URL: 'https://matomo.example/stats', MATOMO_SITE_ID: '4' })?.endpoint.href,
+    'https://matomo.example/stats/matomo.php');
+  assert.throws(() => trackingConfigFromEnv({ MATOMO_URL: 'https://matomo.example' }), /MATOMO_SITE_ID/);
+  assert.throws(() => trackingConfigFromEnv({ MATOMO_URL: 'ftp://matomo.example', MATOMO_SITE_ID: '4' }), /MATOMO_URL/);
+});
+
+test('reports clients, searches and retrievals to Matomo', async (t) => {
+  const received: URLSearchParams[] = [];
+  const matomo = createServer(async (request, response) => {
+    let body = '';
+    for await (const chunk of request) body += chunk;
+    assert.equal(request.method, 'POST');
+    assert.equal(request.url, '/matomo.php');
+    received.push(new URLSearchParams(body));
+    response.writeHead(204).end();
+  });
+  const matomoBase = await listen(matomo);
+  t.after(() => closeServer(matomo));
+
+  const server = createHttpServer(new Documentation(snapshot), '0.1.0', {
+    endpoint: new URL('/matomo.php', matomoBase), siteId: '4', token: 'secret',
+  });
+  const base = await listen(server);
+  t.after(() => closeServer(server));
+
+  const client = new Client({ name: 'tracking-test', version: '2.0.0' });
+  await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', base), {
+    requestInit: { headers: { 'User-Agent': 'tracking-test-agent', 'X-Forwarded-For': '198.51.100.1, 203.0.113.7' } },
+  }));
+  await client.callTool({ name: 'search_documentation', arguments: { query: 'Accordion', limit: 1 } });
+  await client.callTool({ name: 'get_document', arguments: { id: 'showcase/layout', view: 'summary' } });
+  await client.callTool({ name: 'get_component', arguments: { name: 'NotAnExport', language: 'de' } });
+  await client.close();
+
+  for (let attempt = 0; received.length < 4 && attempt < 100; attempt++) await delay(20);
+  const actions = received.map((params) => params.get('search') ?? `${params.get('e_c')}|${params.get('e_a')}|${params.get('e_n')}`);
+  assert.deepEqual(actions.sort(), [
+    'Accordion',
+    'client|tracking-test|2.0.0',
+    'get_component|NotAnExport|de · full · not found',
+    'get_document|showcase/layout|auto · summary',
+  ]);
+  const search = received.find((params) => params.has('search'));
+  assert.equal(search?.get('search_cat'), 'en');
+  assert.equal(search?.get('search_count'), '1');
+  for (const params of received) {
+    assert.equal(params.get('idsite'), '4');
+    assert.equal(params.get('rec'), '1');
+    assert.equal(params.get('ua'), 'tracking-test-agent');
+    assert.equal(params.get('cip'), '203.0.113.7');
+    assert.equal(params.get('token_auth'), 'secret');
+    assert.match(String(params.get('url')), /^https:\/\/127\.0\.0\.1:\d+\/mcp$/);
+  }
+});
+
+test('keeps serving when Matomo is unreachable', async (t) => {
+  const server = createHttpServer(new Documentation(snapshot), '0.1.0', {
+    endpoint: new URL('http://127.0.0.1:1/matomo.php'), siteId: '4',
+  });
+  const base = await listen(server);
+  t.after(() => closeServer(server));
+  const errors = t.mock.method(console, 'error', () => {});
+  const client = new Client({ name: 'tracking-test', version: '2.0.0' });
+  await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', base)));
+  const response = await client.callTool({ name: 'search_documentation', arguments: { query: 'Accordion' } });
+  assert.equal(response.isError, undefined);
+  await client.close();
+  for (let attempt = 0; errors.mock.callCount() < 2 && attempt < 100; attempt++) await delay(20);
+  assert.equal(errors.mock.callCount(), 2);
+  assert.ok(errors.mock.calls.every(({ arguments: [message] }) => String(message).startsWith('Matomo tracking failed')));
 });

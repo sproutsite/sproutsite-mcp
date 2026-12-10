@@ -3,6 +3,7 @@ import { createServer, type ServerResponse } from 'node:http';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import type { Documentation } from './documentation.js';
 import { createMcpServer } from './tools.js';
+import { createTracker, type TrackingConfig } from './tracking.js';
 
 function json(response: ServerResponse, status: number, body: object) {
   response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -22,7 +23,7 @@ const landingFiles = [
   ['/assets/eb-garamond-latin-variable.woff2', 'assets/eb-garamond-latin-variable.woff2', 'font/woff2'],
 ] as const;
 
-export function createHttpServer(documentation: Documentation, version: string) {
+export function createHttpServer(documentation: Documentation, version: string, tracking?: TrackingConfig) {
   const versionText = version.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const landing = new Map<string, { body: Buffer; type: string }>(
     landingFiles.map(([path, file, type]) => {
@@ -78,7 +79,8 @@ export function createHttpServer(documentation: Documentation, version: string) 
       return;
     }
 
-    const mcp = createMcpServer(documentation, version);
+    const track = createTracker(tracking, request);
+    const mcp = createMcpServer(documentation, version, track);
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
@@ -86,6 +88,9 @@ export function createHttpServer(documentation: Documentation, version: string) 
     });
     response.setHeader('Cache-Control', 'no-store');
     response.once('close', () => {
+      // Only an initialize request carries clientInfo in the stateless transport.
+      const client = mcp.server.getClientVersion();
+      if (client) track({ e_c: 'client', e_a: client.name, e_n: client.version });
       void mcp.close().catch(console.error);
     });
     try {

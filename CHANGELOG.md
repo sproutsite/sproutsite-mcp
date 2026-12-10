@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Add optional usage tracking with Matomo for searches, document and component retrieval, and connecting clients, configured through `MATOMO_URL`, `MATOMO_SITE_ID` and `MATOMO_TOKEN`.
+
 ## 0.1.3 (2026-11-30)
 
 - Add the Sproutsite logo as the favicon on the MCP landing page.

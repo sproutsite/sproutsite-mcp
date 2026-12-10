@@ -4,6 +4,10 @@ services:
     image: ${MCP_IMAGE:-sproutsite-mcp:local}
     init: true
     read_only: true
+    environment:
+      MATOMO_URL: ${MATOMO_URL:-}
+      MATOMO_SITE_ID: ${MATOMO_SITE_ID:-}
+      MATOMO_TOKEN: ${MATOMO_TOKEN:-}
     ports:
       - "127.0.0.1:${MCP_PORT:-3000}:3000"
     volumes:

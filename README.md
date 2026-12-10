@@ -80,6 +80,24 @@ wave crop. The retained starter notice is copied from
 `src/package/starter-assets/public/NOTICE.txt` and applies to the neutral
 starter assets.
 
+## Usage tracking with Matomo
+
+Usage tracking is off by default. To report usage to a Matomo instance, set these variables in the `.env` used by Compose.
+
+| Variable | Example | Purpose |
+| --- | --- | --- |
+| `MATOMO_URL` | `https://matomo.example.org/` | Base URL of the Matomo instance. Tracking is enabled only when this is set. |
+| `MATOMO_SITE_ID` | `4` | ID of the Matomo website that receives the data. Required with `MATOMO_URL`. |
+| `MATOMO_TOKEN` | | Optional `token_auth` of a user with write access to that site. With it, Matomo uses the client's IP address from `X-Forwarded-For` instead of the server's own address, so it can distinguish visitors. |
+
+The server reports usage to the Matomo Tracking HTTP API.
+
+- `search_documentation` is sent as a site search with the query, the language as category and the number of results.
+- `get_document` and `get_component` are sent as events. The category is the tool name, the action is the requested ID or component name, and the name combines the language, the view and any failure, for example `de · summary` or `en · full · not found`.
+- Each `initialize` request is sent as a `client` event with the client's name and version.
+
+Requests include the client's `User-Agent`. Tracking runs in the background with a three-second timeout and never delays or fails an MCP response. Failures are logged to stderr. Enable IP anonymization in Matomo and disclose the tracking to your users, because search queries are free text written by the client.
+
 ## Connect an MCP client
 
 Add a remote MCP server in your client, select **Streamable HTTP**, and enter `http://127.0.0.1:3000/mcp`. For a client that uses the common JSON configuration format, the local entry looks like this.

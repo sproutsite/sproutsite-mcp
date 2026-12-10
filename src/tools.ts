@@ -3,6 +3,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import type { Documentation } from './documentation.js';
 import { languages } from './snapshot.js';
+import { noTracking, type Track } from './tracking.js';
 
 const annotations = {
   readOnlyHint: true,
@@ -45,7 +46,15 @@ function retrievalResult(data: NonNullable<ReturnType<Documentation['getDocument
   return result(data, text.filter(Boolean).join('\n\n'));
 }
 
-export function createMcpServer(documentation: Documentation, version: string): McpServer {
+type Retrieval = ReturnType<Documentation['getDocument'] | Documentation['getComponent']>;
+
+/** Event name for a retrieval: language, requested view and the outcome when it failed. */
+function retrievalEvent(language: string, { view, sectionId }: { view?: string; sectionId?: string }, data: Retrieval) {
+  const outcome = data === undefined ? 'not found' : data.error !== undefined ? 'error' : undefined;
+  return [language, sectionId !== undefined ? 'section' : view ?? 'full', outcome].filter(Boolean).join(' · ');
+}
+
+export function createMcpServer(documentation: Documentation, version: string, track: Track = noTracking): McpServer {
   const server = new McpServer({ name: 'sproutsite-mcp', version });
 
   server.registerTool('search_documentation', {
@@ -56,11 +65,11 @@ export function createMcpServer(documentation: Documentation, version: string): 
       language: language.default('en'),
       limit: z.number().int().min(1).max(20).default(5),
     },
-  }, ({ query, language, limit }) => result({
-    language,
-    sproutsiteVersion: documentation.version,
-    results: documentation.search(query, language, limit),
-  }));
+  }, ({ query, language, limit }) => {
+    const results = documentation.search(query, language, limit);
+    track({ search: query, search_cat: language, search_count: String(results.length) });
+    return result({ language, sproutsiteVersion: documentation.version, results });
+  });
 
   server.registerTool('get_document', {
     description: 'Get a Sproutsite page by ID. Use view: "summary" to discover section IDs, then sectionId to fetch one section with its examples and notices. Omit both for the full page.',
@@ -72,6 +81,7 @@ export function createMcpServer(documentation: Documentation, version: string): 
     },
   }, ({ id, language, view, sectionId }) => {
     const document = documentation.getDocument(id, language, { view, sectionId });
+    track({ e_c: 'get_document', e_a: id, e_n: retrievalEvent(language ?? 'auto', { view, sectionId }, document) });
     return document ? retrievalResult(document) : toolError(`No document found for "${id}" in the requested language. Use search_documentation to find an available ID.`);
   });
 
@@ -85,6 +95,7 @@ export function createMcpServer(documentation: Documentation, version: string): 
     },
   }, ({ name, language, view, sectionId }) => {
     const component = documentation.getComponent(name, language, { view, sectionId });
+    track({ e_c: 'get_component', e_a: name, e_n: retrievalEvent(language, { view, sectionId }, component) });
     return component ? retrievalResult(component) : toolError(`No documentation found for component "${name}" in language "${language}".`);
   });
 
