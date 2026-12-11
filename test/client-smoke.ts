@@ -98,15 +98,15 @@ async function exerciseRetrievalViews(client: Client) {
     assert.equal(full.isError, undefined);
     const document: FullRetrieval = JSON.parse(textContent(full));
     assert.equal(document.language, language);
-    const original = document.sections.find(({ id }) => id === '01-guide');
-    assert.ok(original, 'Expected hero guide section 01-guide');
+    const original = document.sections.find(({ id }) => id === 'guide');
+    assert.ok(original, 'Expected hero guide section guide');
     assert.ok(original.markdown.trim(), 'Expected a non-empty hero guide');
     assert.ok(original.examples.length > 0, 'Expected examples in the hero guide');
     const overview = await call('get_document', { ...args, view: 'summary' });
     const hero = await call('get_document', { ...args, sectionId: 'hero' });
     assert.equal(hero.isError, undefined);
     assert.equal(hero.structuredContent?.url, overview.structuredContent?.url);
-    const guide = await call('get_document', { ...args, sectionId: '01-guide' });
+    const guide = await call('get_document', { ...args, sectionId: 'guide' });
     assert.equal(guide.isError, undefined);
     assert.equal(guide.structuredContent?.view, 'section');
     assert.equal(guide.structuredContent?.language, language);

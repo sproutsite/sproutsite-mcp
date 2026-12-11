@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSnapshotLock, readExport, type Document, type Snapshot } from '../src/snapshot.js';
 
-function page(pageId: string, locale: 'en' | 'de', title: string, notice?: string, sectionId = '01-guide'): Document {
+function page(pageId: string, locale: 'en' | 'de', title: string, notice?: string, sectionId = 'guide'): Document {
   const documentTitle = `${title} guide`;
   const markdown = [
     `## ${title}`,
@@ -59,8 +59,8 @@ export const fixture: Snapshot = {
   documents: [
     page('showcase/accordions', 'en', 'Accordions'),
     page('showcase/accordions', 'de', 'Akkordeons'),
-    page('showcase/layout', 'en', 'Dividers between columns', undefined, '08-dividers'),
-    page('showcase/layout', 'de', 'Trennlinien zwischen Spalten', undefined, '08-dividers'),
+    page('showcase/layout', 'en', 'Dividers between columns', undefined, 'dividers'),
+    page('showcase/layout', 'de', 'Trennlinien zwischen Spalten', undefined, 'dividers'),
     page('documentation/getting-started/your-website/hero', 'en', 'Hero', 'Partly available'),
     page('documentation/getting-started/your-website/hero', 'de', 'Hero', 'Teilweise möglich'),
     page('documentation/getting-started/your-website/forms', 'de', 'Formulare', 'Offen'),
