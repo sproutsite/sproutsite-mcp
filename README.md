@@ -1,8 +1,10 @@
 # Sproutsite MCP
 
-[![License](https://img.shields.io/github/license/sproutsite/sproutsite-mcp)](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE)
-[![MCP endpoint](https://img.shields.io/badge/MCP-mcp.sproutsite.dev-0875C9)](https://mcp.sproutsite.dev/)
-[![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0875C9)](https://sproutsite.dev/documentation/)
+[![Release](https://img.shields.io/github/v/release/sproutsite/sproutsite-mcp?sort=semver&label=release&logo=github&color=blue)](https://github.com/sproutsite/sproutsite-mcp/releases)
+[![Node.js version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsproutsite%2Fsproutsite-mcp%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://github.com/sproutsite/sproutsite-mcp/blob/main/package.json)
+[![License](https://img.shields.io/github/license/sproutsite/sproutsite-mcp?label=license&color=yellow)](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE)
+[![Live](https://img.shields.io/badge/live-mcp.sproutsite.dev-0F9D8C)](https://mcp.sproutsite.dev/)
+[![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
 
 **The Sproutsite documentation for your coding agent**
 
