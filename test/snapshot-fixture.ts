@@ -4,6 +4,8 @@ import { createSnapshotLock, readExport, type Document, type Snapshot } from '..
 
 function page(pageId: string, locale: 'en' | 'de', title: string, notice?: string, sectionId = 'guide'): Document {
   const documentTitle = `${title} guide`;
+  const sourceDirectory = `src/content/pages/${pageId}`;
+  const localeSuffix = locale === 'de' ? '.de' : '';
   const markdown = [
     `## ${title}`,
     notice,
@@ -24,6 +26,7 @@ function page(pageId: string, locale: 'en' | 'de', title: string, notice?: strin
     translations: [],
     sections: [{
       id: 'hero',
+      source: { path: `${sourceDirectory}/hero${localeSuffix}.md`, sha256: '0'.repeat(64) },
       markdown: documentTitle,
       imports: [],
       headings: [],
@@ -33,6 +36,7 @@ function page(pageId: string, locale: 'en' | 'de', title: string, notice?: strin
       unresolvedExpressions: [],
     }, {
       id: sectionId,
+      source: { path: `${sourceDirectory}/${sectionId}${localeSuffix}.mdx`, sha256: '0'.repeat(64) },
       markdown,
       imports: ["import { Example } from 'example';"],
       headings: [{ text: title, depth: 2, anchor: `${sectionId}-${locale}` }],

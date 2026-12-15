@@ -12,7 +12,8 @@ function sectionDetails({ id, markdown, imports, headings, examples, tables, not
 }
 
 function sectionSummary(document: Document, section: Section) {
-  const heading = section.headings[0]?.text ?? (section.id === 'hero' ? document.heading : section.id);
+  const isPageIntroduction = /(?:^|\/)hero(?:\.[^/.]+)?\.md$/.test(section.source.path);
+  const heading = section.headings[0]?.text ?? (isPageIntroduction ? document.heading : section.id);
   const anchor = section.headings.find((heading) => heading.anchor)?.anchor;
   return { id: section.id, heading, anchor };
 }

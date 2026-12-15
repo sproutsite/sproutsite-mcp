@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Page introductions without their own heading use the page heading in summaries, including introductions with the `page-hero` section ID introduced by Sproutsite commit `b72138206183edb59dd3f628a84d1e8602681690`.
+
 ## 0.2.1 (2026-12-10)
 
 - Report MCP clients to Matomo even when their user agent looks like a bot, so usage from tools such as Node.js-based clients is no longer discarded.

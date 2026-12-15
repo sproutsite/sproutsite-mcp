@@ -10,7 +10,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { Documentation } from '../src/documentation.js';
 import { createHttpServer } from '../src/http.js';
-import { loadSnapshot, validateSnapshot } from '../src/snapshot.js';
+import { loadSnapshot, validateSnapshot, type Document } from '../src/snapshot.js';
 import { trackingConfigFromEnv } from '../src/tracking.js';
 import { exerciseClient } from './client-smoke.js';
 import { fixture as snapshot, fixtureSchema, writeFixture } from './snapshot-fixture.js';
@@ -20,6 +20,35 @@ test('rejects unsupported schema versions and validates fields against the suppl
     /Unsupported Sproutsite snapshot schemaVersion 2\. Supported version: 1/);
   assert.throws(() => validateSnapshot({ ...snapshot, documents: [{ id: 'incomplete' }] }, fixtureSchema),
     /Invalid Sproutsite snapshot: snapshot\/documents\/0/);
+});
+
+test('uses the page heading for hero files even when a numbered section owns the hero ID', () => {
+  const template = snapshot.documents[0];
+  const section = template?.sections[0];
+  assert.ok(template && section);
+  for (const [locale, filename, heading] of [
+    ['en', 'hero.md', 'Content and frontmatter'],
+    ['de', 'hero.de.md', 'Inhalte und Frontmatter'],
+  ] as const) {
+    const pageId = 'documentation/content';
+    const id = `${pageId}:${locale}`;
+    const path = `src/content/pages/${pageId}`;
+    const document: Document = {
+      ...template, id, pageId, locale, heading,
+      sections: [{
+        ...section, id: 'page-hero', source: { path: `${path}/${filename}`, sha256: '0'.repeat(64) },
+      }, {
+        ...section, id: 'hero', source: { path: `${path}/02-${filename}`, sha256: '0'.repeat(64) },
+      }],
+    };
+    const documentation = new Documentation({ ...snapshot, documents: [document] });
+    const result = documentation.getDocument(id, undefined, { view: 'summary' });
+    assert.ok(result && 'view' in result && result.view === 'summary');
+    assert.deepEqual(result.sections.map(({ id, heading }) => ({ id, heading })), [
+      { id: 'page-hero', heading },
+      { id: 'hero', heading: 'hero' },
+    ]);
+  }
 });
 
 test('loads an external snapshot and verifies its provenance and notice digests', async (t) => {

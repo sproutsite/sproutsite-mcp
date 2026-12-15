@@ -16,6 +16,7 @@ interface Translation {
 
 interface Section {
   id: string;
+  source: { path: string; sha256: string };
   markdown: string;
   imports: string[];
   headings: { depth: number; text: string; anchor?: string }[];
