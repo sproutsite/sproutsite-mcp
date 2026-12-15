@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Security
+
+- Update the indirect dependency `cross-spawn` from 7.0.6 to 7.1.2 to fix a command injection on Windows when spawning batch files ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)). The Docker image runs on Linux and was not affected.
+
 ### Fixed
 
 - Page introductions without their own heading use the page heading in summaries, including introductions with the `page-hero` section ID introduced by Sproutsite commit `b72138206183edb59dd3f628a84d1e8602681690`.
