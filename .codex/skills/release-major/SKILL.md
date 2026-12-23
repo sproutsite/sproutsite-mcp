@@ -25,6 +25,7 @@ Use this skill when the user:
 4. Bump the version consistently, especially in:
     - `VERSION`
     - `package.json`
+    - `server.json` (`version`; publishing the GitHub release with this version as its tag updates the MCP Registry)
 5. Preserve the release style already used by this repository.
 6. After the changes are complete, output a GitHub release title in this exact format:
     - `<new version> - <single-line summary of the changes>`

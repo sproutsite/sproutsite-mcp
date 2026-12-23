@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- `server.json` describes the public server for the official MCP Registry as `dev.sproutsite/mcp`. Publishing a GitHub release now updates the registry entry through the `Publish to the MCP Registry` workflow.
+
 ## 0.2.2 (2026-12-15)
 
 ### Security

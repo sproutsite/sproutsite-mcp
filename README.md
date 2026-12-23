@@ -79,6 +79,8 @@ npm test
 
 The export format is defined in the Sproutsite repository: [MCP export contract](https://github.com/sproutsite/sproutsite/blob/main/docs/mcp-export.md).
 
+The public server is listed in the official MCP Registry as `dev.sproutsite/mcp`. Publishing a GitHub release updates the entry from `server.json`; see [MCP Registry](https://github.com/sproutsite/sproutsite-mcp/blob/main/docs/mcp-registry.md).
+
 ## Related projects
 
 - [sproutsite](https://github.com/sproutsite/sproutsite): the library, documentation and Showcase that this server publishes.
