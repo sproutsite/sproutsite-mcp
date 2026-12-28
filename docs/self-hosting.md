@@ -118,6 +118,7 @@ traefik.http.routers.sproutsite-mcp.rule: >-
   (Path(`/`) || Path(`/mcp`) ||
    Path(`/assets/sproutsite-mcp.css`) ||
    Path(`/assets/sproutsite-logo.svg`) ||
+   Path(`/assets/sproutsite-logo-horizontal.svg`) ||
    Path(`/assets/sproutsite-wave.svg`) ||
    Path(`/assets/nunito-latin-variable.woff2`) ||
    Path(`/assets/eb-garamond-latin-variable.woff2`))
@@ -133,7 +134,8 @@ bundles the license and attribution files under `public/licenses/`.
 
 | Bundled asset | Sproutsite source | Bundled license and notices |
 | --- | --- | --- |
-| `sproutsite-logo.svg` | `public/brand/sproutsite-symbol-dark.svg` (official symbol for dark backgrounds) | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
+| `sproutsite-logo.svg` | `public/brand/sproutsite-symbol-dark.svg` (official symbol for dark backgrounds; favicon and registry icon) | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
+| `sproutsite-logo-horizontal.svg` | `public/brand/sproutsite-logo-horizontal-dark.svg` (official logo with name for dark backgrounds) | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
 | `sproutsite-wave.svg` | `public/backgrounds/hero-waves.svg` | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
 | `nunito-latin-variable.woff2` | `src/themes/default/styles/foundation/fonts/nunito-latin-variable.woff2` | `Nunito-OFL.txt`, copied from `src/themes/default/styles/foundation/fonts/OFL.txt` |
 | `eb-garamond-latin-variable.woff2` | `src/themes/default/styles/foundation/fonts/eb-garamond-latin-variable.woff2` | `EB-Garamond-OFL.txt`, copied from `src/themes/default/styles/foundation/fonts/eb-garamond-OFL.txt` |

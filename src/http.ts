@@ -18,6 +18,7 @@ const landingFiles = [
   ['/', 'index.html', 'text/html; charset=utf-8'],
   ['/assets/sproutsite-mcp.css', 'assets/sproutsite-mcp.css', 'text/css; charset=utf-8'],
   ['/assets/sproutsite-logo.svg', 'assets/sproutsite-logo.svg', 'image/svg+xml'],
+  ['/assets/sproutsite-logo-horizontal.svg', 'assets/sproutsite-logo-horizontal.svg', 'image/svg+xml'],
   ['/assets/sproutsite-wave.svg', 'assets/sproutsite-wave.svg', 'image/svg+xml'],
   ['/assets/nunito-latin-variable.woff2', 'assets/nunito-latin-variable.woff2', 'font/woff2'],
   ['/assets/eb-garamond-latin-variable.woff2', 'assets/eb-garamond-latin-variable.woff2', 'font/woff2'],
