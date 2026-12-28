@@ -1,6 +1,8 @@
 <h1 align="center">
-    <a href="https://sproutsite.dev/"><img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-light.svg#gh-light-mode-only" alt="Sproutsite" width="400"></a>
-    <a href="https://sproutsite.dev/"><img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-dark.svg#gh-dark-mode-only" alt="Sproutsite" width="400"></a>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-dark.svg">
+        <img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-light.svg" alt="Sproutsite" width="400">
+    </picture>
 </h1>
 
 <div align="center">
@@ -9,6 +11,7 @@
 [![Node.js version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsproutsite%2Fsproutsite-mcp%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://github.com/sproutsite/sproutsite-mcp/blob/main/package.json)
 [![License](https://img.shields.io/github/license/sproutsite/sproutsite-mcp?label=license&color=yellow)](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE)
 [![Live](https://img.shields.io/badge/live-mcp.sproutsite.dev-0F9D8C)](https://mcp.sproutsite.dev/)
+[![Website](https://img.shields.io/badge/website-sproutsite.dev-0F9D8C)](https://sproutsite.dev/)
 [![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
 
 </div>
