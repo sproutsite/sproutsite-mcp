@@ -1,4 +1,9 @@
-# Sproutsite MCP
+<h1 align="center">
+    <a href="https://sproutsite.dev/"><img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-light.svg#gh-light-mode-only" alt="Sproutsite" width="400"></a>
+    <a href="https://sproutsite.dev/"><img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-dark.svg#gh-dark-mode-only" alt="Sproutsite" width="400"></a>
+</h1>
+
+<div align="center">
 
 [![Release](https://img.shields.io/github/v/release/sproutsite/sproutsite-mcp?sort=semver&label=release&logo=github&color=blue)](https://github.com/sproutsite/sproutsite-mcp/releases)
 [![Node.js version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsproutsite%2Fsproutsite-mcp%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://github.com/sproutsite/sproutsite-mcp/blob/main/package.json)
@@ -6,7 +11,9 @@
 [![Live](https://img.shields.io/badge/live-mcp.sproutsite.dev-0F9D8C)](https://mcp.sproutsite.dev/)
 [![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
 
-**The Sproutsite documentation for your coding agent**
+</div>
+
+**Sproutsite MCP — The Sproutsite documentation for your coding agent**
 
 Sproutsite MCP is a public, read-only [MCP](https://modelcontextprotocol.io/) server for [Sproutsite](https://sproutsite.dev), the Agent-first Static CMS for Astro and TypeScript. It gives coding agents such as Claude Code or Codex the current Sproutsite documentation and Showcase: guides, components with their options, and code examples. The agent looks up how a building block works instead of guessing.
 
