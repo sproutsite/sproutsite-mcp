@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## 0.2.4 (2026-12-28)
+
 ### Changed
 
 - The landing page header shows the Sproutsite logo with its name instead of the symbol alone.

@@ -3,7 +3,7 @@
   "name": "dev.sproutsite/mcp",
   "title": "Sproutsite MCP",
   "description": "Read-only Sproutsite documentation, Showcase and component reference for coding agents.",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "websiteUrl": "https://mcp.sproutsite.dev/",
   "repository": {
     "url": "https://github.com/sproutsite/sproutsite-mcp",
