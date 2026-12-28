@@ -133,7 +133,7 @@ bundles the license and attribution files under `public/licenses/`.
 
 | Bundled asset | Sproutsite source | Bundled license and notices |
 | --- | --- | --- |
-| `sproutsite-logo.svg` | `public/branding/logo-light.svg` (official navbar symbol for dark backgrounds) | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
+| `sproutsite-logo.svg` | `public/brand/sproutsite-symbol-dark.svg` (official symbol for dark backgrounds) | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
 | `sproutsite-wave.svg` | `public/backgrounds/hero-waves.svg` | `Sproutsite-LICENSE.txt`, `Sproutsite-NOTICE.txt` |
 | `nunito-latin-variable.woff2` | `src/themes/default/styles/foundation/fonts/nunito-latin-variable.woff2` | `Nunito-OFL.txt`, copied from `src/themes/default/styles/foundation/fonts/OFL.txt` |
 | `eb-garamond-latin-variable.woff2` | `src/themes/default/styles/foundation/fonts/eb-garamond-latin-variable.woff2` | `EB-Garamond-OFL.txt`, copied from `src/themes/default/styles/foundation/fonts/eb-garamond-OFL.txt` |

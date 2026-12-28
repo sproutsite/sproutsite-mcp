@@ -11,6 +11,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - `server.json` describes the public server for the official MCP Registry as `dev.sproutsite/mcp`. Publishing a GitHub release now updates the registry entry through the `Publish to the MCP Registry` workflow.
 
+### Changed
+
+- The landing page and favicon use the current Sproutsite symbol instead of the former logo.
+
 ## 0.2.2 (2026-12-15)
 
 ### Security
