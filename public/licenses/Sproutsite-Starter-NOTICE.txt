@@ -1,5 +1,5 @@
 Neutral website starter assets
-Copyright 2026 Björn Hempel
+Copyright 2026–2027 Björn Hempel
 
 These first-party neutral illustrations and icons were prepared for Sproutsite.
 Source project: https://github.com/sproutsite/sproutsite

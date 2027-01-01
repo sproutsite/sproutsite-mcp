@@ -100,7 +100,7 @@ The public server is listed in the official MCP Registry as `dev.sproutsite/mcp`
 
 Sproutsite MCP is licensed under the Apache License, Version 2.0.
 
-Copyright © 2026 Björn Hempel.
+Copyright © 2026–2027 Björn Hempel.
 
 See [LICENSE](https://github.com/sproutsite/sproutsite-mcp/blob/main/LICENSE) for the full license text.
 

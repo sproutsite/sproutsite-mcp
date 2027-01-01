@@ -1,5 +1,5 @@
 Sproutsite
-Copyright 2026 Björn Hempel
+Copyright 2026–2027 Björn Hempel
 
 Sproutsite was originally created by Björn Hempel.
 
